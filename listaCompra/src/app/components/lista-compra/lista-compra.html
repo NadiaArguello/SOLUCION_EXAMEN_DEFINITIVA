@@ -1,0 +1,34 @@
+<section *ngIf="listaProductos.length>0; else cargando">
+    <article>
+        <input type="text" placeholder="Filtra por Producto" name="producto" [(ngModel)]="filtroProducto" (input)="aplicarFiltros()">
+        <input type="text" placeholder="Filtra por Marca" name="marca" [(ngModel)]="filtroMarca" (input)="aplicarFiltros()">
+        <button (click)="limpiarFiltros()">LIMPIAR FILTROS</button>
+    </article>
+    <article>
+        <button [routerLink]="'/listaCompra/nuevo'">AGREGAR PRODUCTO</button>
+    </article>
+    <article>
+        <table>
+            <thead>
+                <tr>
+                    <th>PRODUCTO</th>
+                    <th>MARCA </th>
+                    <th>CANTIDAD</th>
+                    <th>ACCIONES</th>
+                </tr>
+            </thead>
+            <tbody *ngFor="let producto of listaFiltrada">
+                <tr>
+                    <th>{{producto.producto}}</th>
+                    <th>{{producto.marca}}</th>
+                    <th>{{producto.cantidad}}</th>
+                    <th><button>BORRAR</button></th>
+                </tr>
+            </tbody>
+        </table>
+    </article>
+</section>
+
+<ng-template #cargando>
+    <p>Cargando datos</p>
+</ng-template>
