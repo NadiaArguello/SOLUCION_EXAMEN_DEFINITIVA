@@ -22,7 +22,10 @@
                     <th>{{producto.producto}}</th>
                     <th>{{producto.marca}}</th>
                     <th>{{producto.cantidad}}</th>
-                    <th><button (click)="borrarProducto(producto.id)">BORRAR</button></th>
+                    <th>
+                        <button [routerLink]="['/listaCompra',producto.id]">DETALLE</button>
+                        <button (click)="borrarProducto(producto.id)">BORRAR</button>
+                    </th>
                 </tr>
             </tbody>
         </table>

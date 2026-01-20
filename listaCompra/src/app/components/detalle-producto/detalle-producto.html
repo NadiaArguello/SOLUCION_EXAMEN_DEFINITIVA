@@ -1,1 +1,14 @@
-<p>detalle-producto works!</p>
+<div *ngIf="datosProducto; else cargando">
+
+    <h1>{{datosProducto.producto}}</h1>
+
+    <p><strong>MARCA: </strong> {{datosProducto.marca}}</p>
+
+    <p><strong>CANTIDAD: </strong> {{datosProducto.cantidad}}</p>
+
+    <button [routerLink]="'/'">VOLVER A LA LISTA</button>
+</div>
+
+<ng-template #cargando>
+    <p>Cargando datos...</p>
+</ng-template>

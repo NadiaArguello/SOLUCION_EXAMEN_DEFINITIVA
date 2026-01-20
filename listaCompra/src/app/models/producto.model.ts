@@ -1,7 +1,6 @@
 export interface Producto{
-    id:number;
+    id:string;
     producto:string;
     marca:string;
     cantidad:number
-
 }

@@ -14,7 +14,7 @@ import { ListaCompraService } from '../../services/listaCompraService';
 export class FormularioProducto {
 
   public productoNuevo:Producto={
-    id:0,
+    id:'',
     producto:'',
     marca:'',
     cantidad:0

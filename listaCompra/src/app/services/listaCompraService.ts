@@ -16,7 +16,7 @@ export class ListaCompraService {
         
     }
 
-    getProducto(id:number):Observable<any>{
+    getProducto(id:string):Observable<any>{
         return this._http.get(`${this.productosURL}/${id}`);        
     }
 
@@ -24,11 +24,11 @@ export class ListaCompraService {
         return this._http.post(this.productosURL, datosProducto);        
     }
 
-    putProducto(id:number, datosProducto: any):Observable<any>{
+    putProducto(id:string, datosProducto: any):Observable<any>{
         return this._http.put(`${this.productosURL}/${id}`, datosProducto);        
     }
 
-    deleteProducto(id:number):Observable<any>{
+    deleteProducto(id:string):Observable<any>{
         return this._http.delete(`${this.productosURL}/${id}`);        
     }
 }

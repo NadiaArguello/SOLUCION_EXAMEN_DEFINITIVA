@@ -1,0 +1,39 @@
+header {
+    display: flex;
+    flex-direction: column;
+    height: 10vh;
+    width: 100vw;
+    background-color: blue;
+}
+
+header h1 {
+    height: 50%;
+    color: white;
+    width: 100%;
+    text-align: center
+}
+
+header nav {
+    height: 50%;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+}
+
+header nav a {
+    color: white;
+    text-decoration: none;
+}
+
+main {
+    min-height: 85vh;
+    width: 100vw;
+}
+
+footer {
+    height: 5vh;
+    width: 100vw;
+    background-color: blue;
+}

@@ -58,7 +58,7 @@ export class ListaCompra implements OnInit {
     this.cdr.detectChanges();
   }
 
-  borrarProducto(id:number):void{
+  borrarProducto(id:string):void{
     const ok = confirm('¿Seguro que quieres borrar este producto?');
 
     if(!ok) return;
