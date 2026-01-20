@@ -15,7 +15,7 @@ export class FormularioProducto {
 
   public productoNuevo:Producto={
     id:'',
-    producto:'',
+    tipo:'',
     marca:'',
     cantidad:0
   }
@@ -28,7 +28,7 @@ export class FormularioProducto {
 
   crearProducto():void{
     const datosProducto = {
-      producto: this.productoNuevo.producto,
+      tipo: this.productoNuevo.tipo,
       marca: this.productoNuevo.marca,
       cantidad: this.productoNuevo.cantidad
     };

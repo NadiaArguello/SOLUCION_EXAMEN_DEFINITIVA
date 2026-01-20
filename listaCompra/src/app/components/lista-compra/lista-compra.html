@@ -1,6 +1,6 @@
 <section *ngIf="listaProductos.length>0; else cargando">
     <article>
-        <input type="text" placeholder="Filtra por Producto" name="producto" [(ngModel)]="filtroProducto" (input)="aplicarFiltros()">
+        <input type="text" placeholder="Filtra por Producto" name="tipo" [(ngModel)]="filtroTipo" (input)="aplicarFiltros()">
         <input type="text" placeholder="Filtra por Marca" name="marca" [(ngModel)]="filtroMarca" (input)="aplicarFiltros()">
         <button (click)="limpiarFiltros()">LIMPIAR FILTROS</button>
     </article>
@@ -19,7 +19,7 @@
             </thead>
             <tbody *ngFor="let producto of listaFiltrada">
                 <tr>
-                    <th>{{producto.producto}}</th>
+                    <th>{{producto.tipo}}</th>
                     <th>{{producto.marca}}</th>
                     <th>{{producto.cantidad}}</th>
                     <th>

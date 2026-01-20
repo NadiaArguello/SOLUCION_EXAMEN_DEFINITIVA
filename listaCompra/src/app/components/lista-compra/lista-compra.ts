@@ -14,7 +14,7 @@ export class ListaCompra implements OnInit {
   public listaProductos: Producto[]=[];
   public listaFiltrada: Producto[]=[];
 
-  public filtroProducto:string='';
+  public filtroTipo:string='';
   public filtroMarca:string='';
 
   constructor(
@@ -40,11 +40,11 @@ export class ListaCompra implements OnInit {
   }
 
   aplicarFiltros():void{
-    const nombreProducto=this.filtroProducto.trim().toLowerCase();
+    const nombreProducto=this.filtroTipo.trim().toLowerCase();
     const marca=this.filtroMarca.trim().toLowerCase();
 
     this.listaFiltrada=this.listaProductos.filter(producto=>{
-      const cumpleProducto= !nombreProducto || producto.producto.toLowerCase().includes(nombreProducto);
+      const cumpleProducto= !nombreProducto || producto.tipo.toLowerCase().includes(nombreProducto);
       const cumpleMarca= !marca || producto.marca.toLowerCase().includes(marca);
       return cumpleProducto && cumpleMarca;
     });
@@ -52,7 +52,7 @@ export class ListaCompra implements OnInit {
   }
 
   limpiarFiltros():void{
-    this.filtroProducto='';
+    this.filtroTipo='';
     this.filtroMarca='';
     this.listaFiltrada=[...this.listaProductos];
     this.cdr.detectChanges();
