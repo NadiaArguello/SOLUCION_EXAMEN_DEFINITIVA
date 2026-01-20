@@ -58,5 +58,20 @@ export class ListaCompra implements OnInit {
     this.cdr.detectChanges();
   }
 
+  borrarProducto(id:number):void{
+    const ok = confirm('¿Seguro que quieres borrar este producto?');
 
+    if(!ok) return;
+
+        this._listaCompraService.deleteProducto(id).subscribe({
+          next:() => {
+            this.listaProductos=this.listaProductos.filter( prod => prod.id !== id);
+            this.aplicarFiltros();
+            this.cdr.detectChanges();
+          },
+          error:(error)=>{
+            console.error('Error al borrar el producto', error);
+          }
+        });
+  }
 }

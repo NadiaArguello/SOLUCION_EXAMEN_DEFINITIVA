@@ -22,7 +22,7 @@
                     <th>{{producto.producto}}</th>
                     <th>{{producto.marca}}</th>
                     <th>{{producto.cantidad}}</th>
-                    <th><button>BORRAR</button></th>
+                    <th><button (click)="borrarProducto(producto.id)">BORRAR</button></th>
                 </tr>
             </tbody>
         </table>
